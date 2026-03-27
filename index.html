@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PflegeFuchs – Profilhilfe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="badge">Responsive App-Prototyp</p>
+          <h1>PflegeFuchs</h1>
+          <p>
+            Eine digitale Hilfe für Pflegebedürftige: Profil anlegen, Informationen
+            eingeben oder gezielt abfragen – freundlich begleitet von einem
+            animierten Fuchs.
+          </p>
+        </div>
+
+        <div class="assistant" aria-live="polite">
+          <p class="speech-bubble" id="foxMessage">
+            Hallo! Ich bin dein PflegeFuchs. Wähle zuerst, ob du etwas eingeben oder
+            abfragen möchtest.
+          </p>
+
+          <div class="fox-wrapper" id="foxMascot" aria-hidden="true">
+            <div class="fox">
+              <div class="fox-ears">
+                <span class="ear left"></span>
+                <span class="ear right"></span>
+              </div>
+              <div class="fox-face">
+                <span class="eye left"></span>
+                <span class="eye right"></span>
+                <span class="snout"></span>
+              </div>
+              <span class="tail"></span>
+            </div>
+            <p class="avatar" id="avatarPreview">🦊</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="panels">
+        <section class="panel mode-panel">
+          <h2>Eingabe oder Abfrage?</h2>
+          <div class="mode-switch" role="radiogroup" aria-label="Modus auswählen">
+            <button type="button" class="mode-btn active" data-mode="input" aria-checked="true">
+              Eingabe
+            </button>
+            <button type="button" class="mode-btn" data-mode="query" aria-checked="false">
+              Abfrage
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" id="inputPanel">
+          <h2>Profil eingeben</h2>
+          <form id="profileForm">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="z. B. Erika Mustermann" required />
+
+            <label for="hobby">Hobby</label>
+            <input id="hobby" name="hobby" type="text" placeholder="z. B. Gärtnern" required />
+
+            <label for="age">Alter</label>
+            <input id="age" name="age" type="number" min="0" max="130" placeholder="z. B. 74" required />
+
+            <button class="primary" type="submit">Profil speichern</button>
+            <p id="saveStatus" class="status-text" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel hidden" id="queryPanel">
+          <h2>Profil abfragen</h2>
+          <p>Wähle aus, welche Information du sehen möchtest.</p>
+
+          <label for="queryField">Feld auswählen</label>
+          <select id="queryField" name="queryField">
+            <option value="name">Name</option>
+            <option value="hobby">Hobby</option>
+            <option value="age">Alter</option>
+            <option value="all">Alles anzeigen</option>
+          </select>
+
+          <button class="primary" id="queryButton" type="button">Abfrage starten</button>
+          <div id="queryResult" class="result-box" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Option: Selbst personalisieren</h2>
+          <form id="personalizeForm">
+            <label for="accentColor">Akzentfarbe</label>
+            <input id="accentColor" name="accentColor" type="color" value="#f97316" />
+
+            <label for="avatarEmoji">Avatar-Emoji</label>
+            <input id="avatarEmoji" name="avatarEmoji" type="text" maxlength="2" value="🦊" />
+
+            <label for="customGreeting">Eigene Begrüßung</label>
+            <input
+              id="customGreeting"
+              name="customGreeting"
+              type="text"
+              placeholder="z. B. Schön, dass du da bist!"
+            />
+
+            <label for="foxSpeed">Animationsgeschwindigkeit Fuchs</label>
+            <input id="foxSpeed" name="foxSpeed" type="range" min="0.6" max="2" step="0.1" value="1" />
+
+            <button class="primary" type="submit">Personalisierung speichern</button>
+            <p id="personalizeStatus" class="status-text" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel profile-preview">
+          <h2>Gespeichertes Profil</h2>
+          <div id="profilePreview" class="preview-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
